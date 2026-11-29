@@ -55,5 +55,8 @@ monetisation:
     pro_price: "£12/month"
     pro_link: ""
   # Affiliate tools box. Only list tools you have actually reviewed.
-  affiliate_tools: []
+    affiliate_tools:
+    - name: ElevenLabs
+      url: https://try.elevenlabs.io/01e8aip8wvlb
+      match: [Eleven Labs]
   #  - {name: "Example note-taker", price: "£9/mo", url: "https://..."}
