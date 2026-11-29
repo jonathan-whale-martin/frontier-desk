@@ -29,9 +29,16 @@
         <p>Become a member for {{ m.membership.member_price }} for unlimited AI news.</p>
         <a class="btn solid" href="#join" style="display:inline-flex;align-items:center;text-decoration:none">See membership options</a>
       </div></div>
+      {% if a.affiliates %}
+      <div class="box tools" style="margin:20px 0">
+        <h2>Tools mentioned in this article</h2>
+        <ul>{% for t in a.affiliates %}<li><a href="{{ t.url }}" rel="sponsored nofollow noopener" target="_blank">{{ t.name }}</a>{% if t.price %}<span class="price">{{ t.price }}</span>{% endif %}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
       <div class="src"><b>Sources</b>
         <ul style="margin:6px 0 0;padding-left:18px">{% for s in a.sources %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.name }}: {{ s.title }}</a></li>{% endfor %}</ul>
       </div>
+      {% if a.affiliates %}<p class="disc"><b>Affiliate links:</b> this article contains affiliate links. If you sign up through one, we may earn a commission at no extra cost to you. It never affects what we write.</p>{% endif %}
       <p class="disc">Drafted with AI from the sources listed above and checked by a human editor before publishing. <a href="{{ root }}how-we-use-ai/">How we use AI</a>. Spotted a mistake? Email {{ site.contact_email }}.</p>
     </article>
     {% include "sidebar.html" %}
