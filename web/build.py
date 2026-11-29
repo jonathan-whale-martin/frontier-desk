@@ -5,7 +5,9 @@
 from __future__ import annotations
 
 import hashlib
+import html as htmllib
 import json
+import re
 import shutil
 from datetime import datetime
 from email.utils import format_datetime
@@ -39,6 +41,56 @@ def art(key: str, cols: int, rows: int, colour: str, ratio: float) -> str:
             f'<rect width="100" height="100" fill="#101418"/><g transform="scale(1 {ratio})">{"".join(cells)}</g></svg>')
 
 
+def add_affiliate_links(body_html: str, tools: list[dict]) -> tuple[str, list[dict]]:
+    """Turn the first mention of each affiliate tool into its affiliate link.
+
+    Matching is case-sensitive (so "Notion" the product, not "notion" the word) and whole-word.
+    Text already inside a link or a heading is left alone. Returns the new HTML and the tools used.
+    """
+    used, done = [], set()
+    parts = re.split(r"(<[^>]+>)", body_html)
+    in_a = in_h = 0
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = part.lower()
+            if tag.startswith("<a ") or tag == "<a>":
+                in_a += 1
+            elif tag.startswith("</a"):
+                in_a = max(0, in_a - 1)
+            elif re.match(r"<h[1-6][\s>]", tag):
+                in_h += 1
+            elif re.match(r"</h[1-6]", tag):
+                in_h = max(0, in_h - 1)
+            continue
+        if in_a or in_h or not part.strip():
+            continue
+        raw = htmllib.unescape(part)
+        hits = []
+        for n, t in enumerate(tools):
+            if n in done or not t.get("url") or not t.get("name"):
+                continue
+            terms = sorted({t["name"], *(t.get("match") or [])}, key=len, reverse=True)
+            rx = re.compile(r"(?<![\w-])(" + "|".join(re.escape(x) for x in terms) + r")(?![\w-])")
+            m = rx.search(raw)
+            if m:
+                hits.append((m.start(), m.end(), n, t))
+        if not hits:
+            continue
+        out, pos = [], 0
+        for start, end, n, t in sorted(hits, key=lambda h: h[0]):
+            if start < pos:
+                continue  # overlaps a link we just made; that tool can match later in the article
+            out.append(htmllib.escape(raw[pos:start], quote=False))
+            out.append(f'<a href="{htmllib.escape(t["url"])}" rel="sponsored nofollow noopener" target="_blank">'
+                       f'{htmllib.escape(raw[start:end], quote=False)}</a>')
+            pos = end
+            done.add(n)
+            used.append(t)
+        out.append(htmllib.escape(raw[pos:], quote=False))
+        parts[i] = "".join(out)
+    return "".join(parts), used
+
+
 def load_articles(cfg: dict) -> list[dict]:
     out = []
     for p in ARTICLES.glob("*.md"):
@@ -46,7 +98,9 @@ def load_articles(cfg: dict) -> list[dict]:
         if meta.get("problems"):
             continue  # never publish a draft that still has open problems
         date = datetime.fromisoformat(str(meta["date"]).replace("Z", "+00:00"))
-        paras = markdown.markdown(body).split("</p>")
+        body_html, used = add_affiliate_links(markdown.markdown(body),
+                                              cfg["monetisation"].get("affiliate_tools") or [])
+        paras = body_html.split("</p>")
         paras = [x + "</p>" for x in paras if x.strip()]
         tags = [t for t in meta.get("tags", []) if t in cfg["sections"]] or ["New models"]
         a = {
@@ -59,6 +113,7 @@ def load_articles(cfg: dict) -> list[dict]:
             "date_short": date.strftime("%-d %b"),
             "body_first": "".join(paras[:2]),
             "body_rest": "".join(paras[2:]),
+            "affiliates": used,
             "read_mins": max(1, round(len(body.split()) / 220)),
             "source_names": ", ".join(dict.fromkeys(s["name"] for s in meta.get("sources", []))),
         }
