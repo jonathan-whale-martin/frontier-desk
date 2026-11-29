@@ -205,3 +205,48 @@ def test_text_reply_without_json_is_a_clear_error():
         content=[SimpleNamespace(type="text", text="Sorry")], stop_reason="end_turn")))
     with pytest.raises(ValueError, match="no structured answer"):
         writer._ask(bad, "m", "s", "u", {})
+
+
+def test_at_most_two_stories_per_source():
+    h = timedelta(hours=1)
+    many = fetch.parse_feed(rss([
+        (t, f"https://search.example/{i}", NOW - h, "AI Mode news")
+        for i, t in enumerate(["AI Mode adds image questions", "Copilot shows new ads to users",
+                               "Bing chatbot tests a fresh layout", "Perplexity launches shopping agent"])]), SEARCH)
+    lab = fetch.parse_feed(rss([("Example Lab ships a reasoning model", "https://lab.example/r", NOW - h, "x")]),
+                           {"name": "Example Lab", "weight": 1, "tags": []})
+    picked = choose.choose(many + lab, seen_urls=set(), published_titles=[], settings=settings(), now=NOW)
+    sources = [s["items"][0]["source"] for s in picked]
+    assert sources.count("Example Search News") == 2 and "Example Lab" in sources
+
+
+def test_affiliate_linker():
+    from web.build import add_affiliate_links
+    tools = [{"name": "Notion", "url": "https://n.example/?ref=fd"},
+             {"name": "Perplexity", "url": "https://p.example/?a=1&b=2", "match": ["Perplexity Pro"]}]
+    html = ('<h2>Notion news</h2><p>Teams use Notion &amp; more. Later, Notion again.</p>'
+            '<p>Read <a href="https://x">Perplexity</a> docs. Perplexity Pro now costs less; notion is a word.</p>')
+    out, used = add_affiliate_links(html, tools)
+    assert out.count("n.example") == 1 and out.count("p.example") == 1  # first mention only
+    assert "<h2>Notion news</h2>" in out  # headings untouched
+    assert '<a href="https://x">Perplexity</a>' in out  # existing links untouched
+    assert ">Perplexity Pro</a>" in out and "a=1&amp;b=2" in out  # longest match, URL escaped
+    assert "&amp; more" in out and "notion is a word" in out
+    assert [t["name"] for t in used] == ["Notion", "Perplexity"]
+    out2, used2 = add_affiliate_links("<p>Notion and Perplexity side by side.</p>", tools)
+    assert out2.count("<a ") == 2 and len(used2) == 2
+
+
+def test_affiliate_disclosure_on_page(tmp_repo, monkeypatch, tmp_path):
+    from web import build
+    from pipeline import common
+    run.run(items=sample_items()[:1], client=FakeClient(GOOD_DRAFT, PASS), read_text=lambda u, f: f)
+    cfg = common.settings()
+    cfg["monetisation"]["affiliate_tools"] = [{"name": "Nova 2", "url": "https://lab.example/?ref=fd", "price": "£5/mo"}]
+    monkeypatch.setattr(build, "settings", lambda: cfg)
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    page = next((tmp_path / "public" / "news").glob("*/index.html")).read_text()
+    assert 'rel="sponsored nofollow noopener"' in page and "Tools mentioned in this article" in page
+    assert "Affiliate links:" in page
