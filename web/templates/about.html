@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}About | {{ site.name }}{% endblock %}
+{% block description %}Who runs {{ site.name }}, why it exists, and how it covers AI news.{% endblock %}
+{% block path %}/about/{% endblock %}
+{% block main %}
+<div class="wrap page prose">
+  <h1>About {{ site.name }}</h1>
+  <p>{{ site.name }} is a UK site that covers AI news and nothing else: new models, what the big labs are changing, how AI is reshaping search, and practical ways to use AI at work.</p>
+
+  <h2>Who runs it</h2>
+  <p>I'm {{ site.owner or "the editor" }}. I've spent more than ten years troubleshooting business-critical applications for demanding customers, the kind of work where you have to understand exactly what changed, why it matters and what to do next, usually under time pressure.</p>
+  <p>Today I work hands-on with generative AI. AI models and features change week by week, and keeping track of what is genuinely new across different models and companies is hard. I set up {{ site.name }} to stay on top of those changes myself, and to share what I learn with anyone else who needs to keep up.</p>
+
+  <h2>How we cover the news</h2>
+  <p>We follow official announcements from AI companies and trusted technology and search-industry outlets. AI helps us draft short summaries quickly, using only what the sources say, and a second automated check compares every claim against those sources. I read every article before it is published, and every article links to its sources so you can check them yourself. You can read the details in <a href="{{ root }}how-we-use-ai/">How we use AI</a>.</p>
+
+  <h2>Open to new roles</h2>
+  <p>I'm currently looking for a role with a forward-thinking AI company, where I can bring years of hands-on problem solving together with practical generative AI experience. If you're hiring, I'd love to hear from you: email <b>{{ site.contact_email }}</b>{% if site.linkedin %} or find me on <a href="{{ site.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}.</p>
+
+  <h2>Get in touch</h2>
+  <p>For corrections, tips, partnerships or anything else, see the <a href="{{ root }}contact/">contact page</a>. To get the stories that matter in your inbox, sign up to <a href="{{ root }}#news">the daily AI brief</a>.</p>
+</div>
+{% endblock %}

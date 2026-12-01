@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ site.name }}{% endblock %}
+{% block description %}How to contact {{ site.name }} about corrections, news tips, advertising, partnerships and jobs.{% endblock %}
+{% block path %}/contact/{% endblock %}
+{% block main %}
+<div class="wrap page prose">
+  <h1>Contact us</h1>
+  <p>The best way to reach {{ site.name }} is by email:</p>
+  <p style="font-size:22px;font-weight:800;margin:8px 0 24px"><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+  <p>We read every message and aim to reply within two working days.</p>
+
+  <h2>Corrections</h2>
+  <p>If you spot a mistake in an article, please email us with the article's link and what is wrong. We correct errors quickly and note the change on the article. See <a href="{{ root }}how-we-use-ai/#corrections">our corrections policy</a>.</p>
+
+  <h2>News tips and announcements</h2>
+  <p>Have AI news we should know about? Send us the details and a link to the official announcement or source.</p>
+
+  <h2>Advertising, sponsorship and partnerships</h2>
+  <p>We offer newsletter sponsorship, sponsored articles (always clearly labelled) and partnerships with AI tools our readers would find useful. Advertisers and partners never influence our news coverage.</p>
+
+  <h2>Jobs and opportunities</h2>
+  <p>{{ site.owner or "The editor" }} is open to roles with forward-thinking AI companies. Read more on the <a href="{{ root }}about/">about page</a>{% if site.linkedin %} or connect on <a href="{{ site.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}.</p>
+
+  <h2>Newsletter</h2>
+  <p>To subscribe, use the signup box on <a href="{{ root }}#news">our homepage</a>. To unsubscribe, use the link at the bottom of any newsletter email.</p>
+</div>
+{% endblock %}
