@@ -4,6 +4,7 @@ site:
   url: https://frontierdesk.co.uk     # your domain, no trailing slash
   contact_email: whalemartinj@gmail.com
   owner: Jonathan Whale-Martin
+  linkedin: https://www.linkedin.com/in/jonathanwhalemartin/
   language: en-GB
 
 sections: [New models, OpenAI, Anthropic, Google, AI search, AI for business]
