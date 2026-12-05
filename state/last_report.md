@@ -5,9 +5,9 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (3)
-- **OpenAI strikes statewide deal to bring ChatGPT to California's public sector staff** (OpenAI, AI for business) — sources: [OpenAI](https://openai.com/index/expanding-ai-access-california-government)
-- **Pillsbury uses ChatGPT Enterprise to make its legal knowledge easier to search** (OpenAI, AI for business) — sources: [OpenAI](https://openai.com/business/customer-stories/pillsbury)
-- **Google rolls out navigational site card feature in AI Mode** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-mode-navigational-site-feature-42688.html)
+- **Sierra says it built internal AI platform Pinecone with OpenAI's Codex** (OpenAI, AI for business) — sources: [OpenAI](https://openai.com/business/customer-stories/sierra-internal-ai-codex)
+- **Google Ads' exact and phrase match keywords now eligible for AI Overviews and AI Mode** (AI search, Google, AI for business) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ads-exact-phrase-match-ai-42680.html)
+- **Nvidia misses quarterly filing deadline and flags internal control failures** (AI for business) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/)
 
 ### Skipped as not newsworthy (1)
-- 3 Gemini holiday trends — and prompts to try
+- Search News Buzz Video Recap: Google AI Click Data Is Here, Google To Transform Into Personal Knowledge Agent, 23 Years Of Service & More
