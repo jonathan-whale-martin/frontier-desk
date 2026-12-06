@@ -254,3 +254,18 @@ def test_affiliate_disclosure_on_page(tmp_repo, monkeypatch, tmp_path):
     page = next((tmp_path / "public" / "news").glob("*/index.html")).read_text()
     assert 'rel="sponsored nofollow noopener"' in page and "Tools mentioned in this article" in page
     assert "Affiliate links:" in page
+
+
+def test_guide_page_has_byline_and_no_sources_box(tmp_repo, monkeypatch, tmp_path):
+    from web import build
+    guide = tmp_repo / "articles" / "2026-12-01-sample-guide.md"
+    guide.write_text("---\ntitle: Troubleshooting AI tools at work\nslug: 2026-12-01-sample-guide\n"
+                     "date: 2026-12-01T14:00:00Z\nsummary: A guide.\ntags:\n- AI for business\n"
+                     "sources: []\nauthor: Jonathan Whale-Martin\nai_drafted: true\n---\n\nFirst.\n\nSecond.\n\nThird.\n")
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    page = (tmp_path / "public" / "news" / guide.stem / "index.html").read_text()
+    assert "By Jonathan Whale-Martin" in page and "with drafting help from AI" in page
+    assert "<b>Sources</b>" not in page and '"author"' in page
+    assert (tmp_path / "public" / "section" / "ai-for-business" / "index.html").read_text().count("Troubleshooting AI tools") >= 1
