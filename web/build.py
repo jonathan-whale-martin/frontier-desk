@@ -124,6 +124,7 @@ def load_articles(cfg: dict) -> list[dict]:
             "@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
             "description": a.get("summary", ""), "datePublished": date.isoformat(),
             "publisher": {"@type": "Organization", "name": cfg["site"]["name"]},
+            **({"author": {"@type": "Person", "name": meta["author"]}} if meta.get("author") else {}),
             "mainEntityOfPage": f'{cfg["site"]["url"]}/news/{a["slug"]}/',
             "isBasedOn": [s["url"] for s in meta.get("sources", [])],
         }).replace("</", "<\\/")
