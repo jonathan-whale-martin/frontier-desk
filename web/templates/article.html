@@ -16,7 +16,7 @@
     <article class="page" id="story" style="max-width:none;padding-top:0">
       <div class="crumbs"><a href="{{ root }}">Home</a> · {% for t in a.tag_links %}<a href="{{ root }}section/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
       <h1>{{ a.title }}</h1>
-      <div class="meta">{{ a.date_label }} · {{ a.read_mins }} min read</div>
+      <div class="meta">{% if a.author %}By {{ a.author }} · {% endif %}{{ a.date_label }} · {{ a.read_mins }} min read</div>
       <div class="fig" style="margin:18px 0">{{ a.art_large|safe }}</div>
       <div class="prose">
         {{ a.body_first|safe }}
@@ -35,11 +35,13 @@
         <ul>{% for t in a.affiliates %}<li><a href="{{ t.url }}" rel="sponsored nofollow noopener" target="_blank">{{ t.name }}</a>{% if t.price %}<span class="price">{{ t.price }}</span>{% endif %}</li>{% endfor %}</ul>
       </div>
       {% endif %}
+{% if a.sources %}
       <div class="src"><b>Sources</b>
         <ul style="margin:6px 0 0;padding-left:18px">{% for s in a.sources %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.name }}: {{ s.title }}</a></li>{% endfor %}</ul>
       </div>
+      {% endif %}
       {% if a.affiliates %}<p class="disc"><b>Affiliate links:</b> this article contains affiliate links. If you sign up through one, we may earn a commission at no extra cost to you. It never affects what we write.</p>{% endif %}
-      <p class="disc">Drafted with AI from the sources listed above and checked by a human editor before publishing. <a href="{{ root }}how-we-use-ai/">How we use AI</a>. Spotted a mistake? Email {{ site.contact_email }}.</p>
+      <p class="disc">{% if a.sources %}Drafted with AI from the sources listed above and checked by a human editor before publishing.{% else %}Written by {{ a.author or site.owner or site.name }}{% if a.ai_drafted %}, with drafting help from AI{% endif %}.{% endif %} <a href="{{ root }}how-we-use-ai/">How we use AI</a>. Spotted a mistake? Email {{ site.contact_email }}.</p>
     </article>
     {% include "sidebar.html" %}
   </div>
