@@ -174,7 +174,7 @@ def test_build_site(tmp_repo, monkeypatch, tmp_path):
     assert "Buttondown" in privacy and "ico.org.uk" in privacy and "privacy/" in home
     about = (out / "about" / "index.html").read_text()
     contact = (out / "contact" / "index.html").read_text()
-    assert "ten years" in about and "forward-thinking AI company" in about and "about/" in home
+    assert "20 years" in about and "forward-thinking AI company" in about and "about/" in home
     assert "mailto:" in contact and "Corrections" in contact and "/contact/" in (out / "sitemap.xml").read_text()
 
 
