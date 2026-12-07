@@ -23,7 +23,7 @@ Rules you must follow:
 - Headline: factual, under 90 characters, says what happened.
 - Body: 150 to 300 words, short paragraphs, most important facts first.
 - why_it_matters: one modest sentence on what this means for people or businesses using AI. Do not guess who is "mainly" affected, predict outcomes, or add facts. If nothing sensible follows from the sources, return an empty string.
-- tags: choose from {sections}. Use "AI for business" only when there is a practical takeaway for businesses.
+- tags: choose from {sections}. Use only the ones that clearly fit; an empty list is fine.
 - Set newsworthy to false if the item is not really AI news (for example an unrelated product, an event listing, a job post, or a page with no news in it).
 
 Submit your answer with the submit tool."""
@@ -94,7 +94,8 @@ REWRITE_SCHEMA = {"type": "object", "properties": {
 def draft_story(client, story: dict, texts: dict[str, str], settings: dict) -> dict | None:
     """Returns an article dict, or None if the story is not worth publishing."""
     p = settings["pipeline"]
-    sections = settings["sections"]
+    # "AI for business" is reserved for original guides written by the editor.
+    sections = [x for x in settings["sections"] if x != "AI for business"]
     src = _sources_block(story, texts)
 
     d = _ask(client, p["model"],
@@ -110,7 +111,7 @@ def draft_story(client, story: dict, texts: dict[str, str], settings: dict) -> d
         "summary": d.get("summary", "").strip(),
         "body": d["body"].strip(),
         "why_it_matters": d.get("why_it_matters", "").strip(),
-        "tags": tags or ["New models"],
+        "tags": tags,
         "sources": [{"name": i["source"], "url": i["url"], "title": i["title"]} for i in story["items"]],
         "problems": [],
     }
