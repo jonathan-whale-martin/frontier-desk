@@ -22,7 +22,7 @@
   {% endif %}
   <div class="main">
     <section>
-      <div class="sechead"><h2>{{ current or "Latest" }}</h2><span class="count">{{ rest|length }} {{ "story" if rest|length == 1 else "stories" }}</span></div>
+      {% if rest or not lead %}<div class="sechead"><h2>{{ current or "Latest" }}</h2><span class="count">{{ rest|length }} {{ "story" if rest|length == 1 else "stories" }}</span></div>{% endif %}
       <div class="grid">
         {% for a in rest %}
         <a class="card" href="{{ root }}news/{{ a.slug }}/">
@@ -34,7 +34,7 @@
         </a>
         {% if loop.index == 4 %}<div class="feedad">{{ ad("in_article", "In-feed ad", "native") }}</div>{% endif %}
         {% else %}
-        <p>No stories here yet.</p>
+        {% if not lead %}<p>No stories here yet.</p>{% endif %}
         {% endfor %}
       </div>
     </section>
