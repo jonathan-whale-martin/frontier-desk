@@ -165,9 +165,13 @@ def test_build_site(tmp_repo, monkeypatch, tmp_path):
     assert n == 2  # flagged draft is not published
     out = tmp_path / "public"
     home = (out / "index.html").read_text()
-    assert "Example Lab releases Nova 2" in home and "Advertisement" in home
+    assert "Example Lab releases Nova 2" in home
+    assert "Advertisement" not in home  # no placeholder boxes until AdSense is set up
+    assert 'og:image" content="' in home and "/static/share.png" in home and "summary_large_image" in home
+    assert "Coming soon" in home  # membership buttons until payment links exist
     art = next((out / "news").glob("*/index.html")).read_text()
     assert "NewsArticle" in art and "Sources" in art and "How we use AI" in art
+    assert art.count('property="og:title"') == 1 and 'og:type" content="article"' in art
     assert (out / "section" / "new-models" / "index.html").exists()
     assert "<loc>" in (out / "sitemap.xml").read_text()
     privacy = (out / "privacy" / "index.html").read_text()
