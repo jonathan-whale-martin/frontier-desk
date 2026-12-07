@@ -102,12 +102,17 @@ def load_articles(cfg: dict) -> list[dict]:
                                               cfg["monetisation"].get("affiliate_tools") or [])
         paras = body_html.split("</p>")
         paras = [x + "</p>" for x in paras if x.strip()]
-        tags = [t for t in meta.get("tags", []) if t in cfg["sections"]] or ["New models"]
+        tags = [t for t in meta.get("tags", []) if t in cfg["sections"]]
+        is_guide = not meta.get("sources")
+        if not is_guide:
+            # "AI for business" is reserved for original guides, so news never crowds them out.
+            tags = [t for t in tags if t != "AI for business"]
         a = {
             **meta,
             "slug": meta.get("slug") or p.stem,
             "tags": tags,
             "tag_links": [{"name": t, "slug": slugify(t)} for t in tags],
+            "is_guide": is_guide,
             "dt": date,
             "date_label": date.strftime("%-d %B %Y"),
             "date_short": date.strftime("%-d %b"),
@@ -117,7 +122,7 @@ def load_articles(cfg: dict) -> list[dict]:
             "read_mins": max(1, round(len(body.split()) / 220)),
             "source_names": ", ".join(dict.fromkeys(s["name"] for s in meta.get("sources", []))),
         }
-        colour = HUES.get(tags[0], "#ffd84a")
+        colour = HUES.get(tags[0] if tags else "", "#ffd84a")
         a["art_small"] = art(a["slug"], 14, 5, colour, .4)
         a["art_large"] = art(a["slug"], 28, 12, colour, .5)
         a["jsonld"] = json.dumps({
@@ -143,7 +148,8 @@ def build() -> int:
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]))
     arts = load_articles(cfg)
     sections = [{"name": s, "slug": slugify(s)} for s in cfg["sections"]]
-    base = {"site": cfg["site"], "m": cfg["monetisation"], "sections": sections}
+    guides = [a for a in arts if a["is_guide"]]
+    base = {"site": cfg["site"], "m": cfg["monetisation"], "sections": sections, "guides": guides[:6]}
 
     if OUT.exists():
         shutil.rmtree(OUT)
