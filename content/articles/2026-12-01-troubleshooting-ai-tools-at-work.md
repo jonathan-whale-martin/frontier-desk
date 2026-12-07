@@ -16,7 +16,7 @@ When normal business software breaks, it usually tells you. You get an error mes
 
 That makes AI problems easy to miss and hard to fix by guesswork. The good news is that the same troubleshooting discipline used for business-critical applications works for AI too. You just need to know where AI tools tend to fail.
 
-"I've spent the last 20 years troubleshooting all kinds of systems, from Windows servers to Unix and Linux, often diagnosing problems by reading error logs line by line." Initially monitoring would alert me me to an issue that needed further investigation by interrogating the logs. Of course logs can be very often huge so pinpointing the issue could be time consuming sometimes. AI has changed this. I will go into detail in my second guide.
+I've been troubleshooting all kinds of systems since 2004, from Windows servers to Unix and Linux, often diagnosing problems by reading error logs line by line. Monitoring would alert me to an issue, and then I'd investigate by interrogating the logs. Logs are often huge, so pinpointing the cause could be time-consuming. AI has changed this, and I'll go into detail in my second guide.
 
 ## Step 1: Describe the symptom precisely
 
