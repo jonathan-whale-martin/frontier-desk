@@ -115,3 +115,5 @@ footer ul{list-style:none;margin:0;padding:0;line-height:2}
 .wall{display:none}.locked .wall{display:block;margin-top:0;padding-top:0;background:none}
 .tab{display:inline-flex;align-items:center;text-decoration:none}
 .tab.on{border-color:var(--y)}
+
+.lb:not(:has(*)),.mpu:not(:has(*)),.feedad:not(:has(*)),.inad:not(:has(*)){display:none}
