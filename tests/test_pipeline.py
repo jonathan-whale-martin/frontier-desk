@@ -174,7 +174,7 @@ def test_build_site(tmp_repo, monkeypatch, tmp_path):
     assert "Buttondown" in privacy and "ico.org.uk" in privacy and "privacy/" in home
     about = (out / "about" / "index.html").read_text()
     contact = (out / "contact" / "index.html").read_text()
-    assert "20 years" in about and "forward-thinking AI company" in about and "about/" in home
+    assert "since 2004" in about and "forward-thinking AI company" in about and "about/" in home
     assert "mailto:" in contact and "Corrections" in contact and "/contact/" in (out / "sitemap.xml").read_text()
 
 
@@ -269,3 +269,36 @@ def test_guide_page_has_byline_and_no_sources_box(tmp_repo, monkeypatch, tmp_pat
     assert "By Jonathan Whale-Martin" in page and "with drafting help from AI" in page
     assert "<b>Sources</b>" not in page and '"author"' in page
     assert (tmp_path / "public" / "section" / "ai-for-business" / "index.html").read_text().count("Troubleshooting AI tools") >= 1
+
+
+def test_ai_for_business_section_is_guides_only(tmp_repo, monkeypatch, tmp_path):
+    from web import build
+    biz_news = dict(GOOD_DRAFT, tags=["AI for business", "OpenAI"])
+    run.run(items=sample_items()[:1], client=FakeClient(biz_news, PASS), read_text=lambda u, f: f)
+    meta, _ = store.read_article(next((tmp_repo / "articles").glob("*.md")))
+    assert "AI for business" not in meta["tags"]  # the drafter can no longer use the guides tag
+    old = tmp_repo / "articles" / "2026-11-01-old-news.md"  # an older news file that still has the tag
+    old.write_text("---\ntitle: Old business news\nslug: 2026-11-01-old-news\ndate: 2026-11-01T10:00:00Z\n"
+                   "summary: x\ntags:\n- AI for business\nsources:\n- {name: S, url: 'https://s.example', title: t}\n---\n\nBody.\n")
+    (tmp_repo / "articles" / "2026-12-01-guide.md").write_text(
+        "---\ntitle: My practical guide\nslug: 2026-12-01-guide\ndate: 2026-12-01T10:00:00Z\nsummary: g\n"
+        "tags:\n- AI for business\nsources: []\nauthor: Jonathan Whale-Martin\n---\n\nOne.\n\nTwo.\n")
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    section = (tmp_path / "public" / "section" / "ai-for-business" / "index.html").read_text()
+    assert "My practical guide" in section and "Old business news" not in section
+    home = (tmp_path / "public" / "index.html").read_text()
+    assert "Practical guides" in home and "Old business news" in home
+
+
+def test_cv_button_only_when_set(tmp_path, monkeypatch):
+    from web import build
+    from pipeline import common
+    cfg = common.settings()
+    cfg["site"]["cv"] = "static/Jonathan-Whale-Martin-CV.pdf"
+    monkeypatch.setattr(build, "settings", lambda: cfg)
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    about = (tmp_path / "public" / "about" / "index.html").read_text()
+    assert 'href="../static/Jonathan-Whale-Martin-CV.pdf"' in about and "Download my CV" in about
