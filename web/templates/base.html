@@ -11,6 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ root }}static/style.css">
 {% if m.adsense_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ m.adsense_client }}" crossorigin="anonymous"></script>{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:image" content="{{ site.url }}/static/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.name }}: AI news only, every story linked to its source">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.url }}/static/share.png">
+{% block og %}<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ site.url }}{{ self.path() }}">{% endblock %}
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -38,8 +49,8 @@
     </div>
     <div class="tiers">
       <div class="tier"><h3>Reader</h3><div class="amt">£0</div><ul><li>{{ m.membership.free_articles_per_month }} articles a month</li><li>The daily AI brief</li><li>Standard ads</li></ul></div>
-      <div class="tier pick"><h3>Member</h3><div class="amt">{{ m.membership.member_price }}</div><ul><li>Unlimited articles</li><li>Fewer ads</li><li>Weekly AI for business playbook</li></ul><a class="btn" href="{{ m.membership.member_link or '#join' }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Join</a></div>
-      <div class="tier"><h3>Pro</h3><div class="amt">{{ m.membership.pro_price }}</div><ul><li>Everything in Member</li><li>No ads</li><li>Full model tracker</li></ul><a class="btn" href="{{ m.membership.pro_link or '#join' }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Go Pro</a></div>
+      <div class="tier pick"><h3>Member</h3><div class="amt">{{ m.membership.member_price }}</div><ul><li>Unlimited articles</li><li>Fewer ads</li><li>Weekly AI for business playbook</li></ul>{% if m.membership.member_link %}<a class="btn" href="{{ m.membership.member_link }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Join</a>{% else %}<span class="btn" style="display:inline-flex;align-items:center;justify-content:center;opacity:.6;cursor:default">Coming soon</span>{% endif %}</div>
+      <div class="tier"><h3>Pro</h3><div class="amt">{{ m.membership.pro_price }}</div><ul><li>Everything in Member</li><li>No ads</li><li>Full model tracker</li></ul>{% if m.membership.pro_link %}<a class="btn" href="{{ m.membership.pro_link }}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Go Pro</a>{% else %}<span class="btn" style="display:inline-flex;align-items:center;justify-content:center;opacity:.6;cursor:default">Coming soon</span>{% endif %}</div>
     </div>
   </div>
 </section>
