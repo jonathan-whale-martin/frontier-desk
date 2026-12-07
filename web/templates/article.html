@@ -2,10 +2,11 @@
 {% block title %}{{ a.title }} | {{ site.name }}{% endblock %}
 {% block description %}{{ a.summary }}{% endblock %}
 {% block path %}/news/{{ a.slug }}/{% endblock %}
-{% block head %}
-<meta property="og:type" content="article">
+{% block og %}<meta property="og:type" content="article">
 <meta property="og:title" content="{{ a.title }}">
 <meta property="og:description" content="{{ a.summary }}">
+<meta property="og:url" content="{{ site.url }}/news/{{ a.slug }}/">{% endblock %}
+{% block head %}
 <script type="application/ld+json">{{ a.jsonld|safe }}</script>
 {% endblock %}
 {% block main %}
