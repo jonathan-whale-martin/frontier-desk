@@ -288,6 +288,7 @@ def test_ai_for_business_section_is_guides_only(tmp_repo, monkeypatch, tmp_path)
     build.build()
     section = (tmp_path / "public" / "section" / "ai-for-business" / "index.html").read_text()
     assert "My practical guide" in section and "Old business news" not in section
+    assert "No stories here yet" not in section and "0 stories" not in section
     home = (tmp_path / "public" / "index.html").read_text()
     assert "Practical guides" in home and "Old business news" in home
 
