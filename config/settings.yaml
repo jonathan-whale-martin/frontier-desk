@@ -51,7 +51,7 @@ monetisation:
   newsletter_sponsor: ""              # e.g. "Today's brief is supported by Acme"
   # Stripe Payment Links for memberships (create them in the Stripe dashboard).
   membership:
-    free_articles_per_month: 5
+    free_articles_per_month: 1000
     member_price: "£5/month"
     member_link: ""
     pro_price: "£12/month"
