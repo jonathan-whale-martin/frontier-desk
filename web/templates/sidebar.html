@@ -11,6 +11,13 @@
     </form>
     {% if m.newsletter_sponsor %}<p class="small" style="margin-top:10px">{{ m.newsletter_sponsor }}</p>{% endif %}
   </div>
+  {% if guides %}
+  <div class="box tracker">
+    <h2>Practical guides</h2>
+    <p>Original how-to guides on using AI at work.</p>
+    <ul>{% for g in guides %}<li><a href="{{ root }}news/{{ g.slug }}/"><b>{{ g.title }}</b></a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
   {% if m.affiliate_tools %}
   <div class="box tools">
     <h2>AI tools we rate</h2>
