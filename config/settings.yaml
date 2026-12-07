@@ -5,6 +5,7 @@ site:
   contact_email: desk@frontierdesk.co.uk
   owner: Jonathan Whale-Martin
   linkedin: https://www.linkedin.com/in/jonathanwhalemartin/
+  cv: static/Jonathan-Whale-Martin-CV.pdf
   language: en-GB
 
 sections: [New models, OpenAI, Anthropic, Google, AI search, AI for business]
