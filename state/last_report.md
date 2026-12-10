@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **OpenAI describes AI-assisted response to NemesIIS vulnerability in Microsoft software** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/vulnerability-response-with-ai)
-- **Millennium widens OpenAI tool access in multiyear pact** (OpenAI) — sources: [OpenAI](https://openai.com/index/millennium-expands-openai-access)
-- **Google brings Nano Banana 3 image model to Search, AI Mode and Lens** (New models, Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/nano-banana-3-google-search-42707.html)
-- **New York Times sues SpaceX over alleged use of its articles to train Grok** (AI search) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright), [TechCrunch AI](https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/)
+- **Google lets AI Ultra subscribers use Gemini 4 models in some third-party coding tools** (New models, Google) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+- **OpenAI adds earlier interventions in ChatGPT to address violence-related harm** (OpenAI) — sources: [OpenAI](https://openai.com/index/violence-interventions-in-chatgpt)
+- **Google Research and South Africa's Presidency test AI policy assistant** (Google, AI search) — sources: [Google AI blog](https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/)
+- **OpenAI reports AI agents aided Mazda crash-can and car-drag design work** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/mazda-openai-automotive-design-astra)
