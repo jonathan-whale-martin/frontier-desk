@@ -4,8 +4,10 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (4)
-- **Google lets AI Ultra subscribers use Gemini 4 models in some third-party coding tools** (New models, Google) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
-- **OpenAI adds earlier interventions in ChatGPT to address violence-related harm** (OpenAI) — sources: [OpenAI](https://openai.com/index/violence-interventions-in-chatgpt)
-- **Google Research and South Africa's Presidency test AI policy assistant** (Google, AI search) — sources: [Google AI blog](https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/)
-- **OpenAI reports AI agents aided Mazda crash-can and car-drag design work** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/mazda-openai-automotive-design-astra)
+### Ready to publish (3)
+- **Google launches Gemini Transcribe Live 1 and Gemini Transcribe 1 speech models** (Google, New models) — sources: [Google DeepMind](https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/)
+- **Google updates SynthID Detector to check C2PA Content Credentials too** (Google, AI search) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/)
+- **Google expands Playground AI game-building tool to more than 30 countries** (Google) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/ai/playground-expansion/)
+
+### Skipped as not newsworthy (1)
+- Investing in San Francisco
