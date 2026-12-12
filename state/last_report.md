@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **Anthropic raises its assessed AI risk levels in two updates to its Risk Report** (Anthropic, New models) — sources: [Anthropic](https://www.anthropic.com/news/risk-report-updates)
-- **Google DeepMind unveils CANOS-PST and CANOS-Switch to relieve grid congestion** (Google) — sources: [Google DeepMind](https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/)
-- **Google's Search Live adds visual responses on screen during voice chats** (Google, AI search, New models) — sources: [Google AI blog](https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/)
-- **Google announces multi-year partnership with American Farm Bureau Federation** (Google) — sources: [Google AI blog](https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/)
+- **OpenAI launches GPT-6.3 Astra, its new flagship model** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra)
+- **Mozilla says GPT-6 Cyber uncovered 146 Firefox bugs in about three weeks** (OpenAI, New models) — sources: [OpenAI](https://openai.com/business/customer-stories/mozilla-firefox-security)
+- **Google DeepMind launches AlphaFold Kinome to predict kinase signalling in cells** (Google) — sources: [Google DeepMind](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
+- **Search Engine Roundtable weekly recap covers Google spam update and AI Mode changes** (AI search, Google, OpenAI) — sources: [Search Engine Roundtable](https://www.seroundtable.com/video-12-11-2026-42735.html)
