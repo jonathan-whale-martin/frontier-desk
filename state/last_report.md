@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **OpenAI launches GPT-6.3 Astra, its new flagship model** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra)
-- **Mozilla says GPT-6 Cyber uncovered 146 Firefox bugs in about three weeks** (OpenAI, New models) — sources: [OpenAI](https://openai.com/business/customer-stories/mozilla-firefox-security)
-- **Google DeepMind launches AlphaFold Kinome to predict kinase signalling in cells** (Google) — sources: [Google DeepMind](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
-- **Search Engine Roundtable weekly recap covers Google spam update and AI Mode changes** (AI search, Google, OpenAI) — sources: [Search Engine Roundtable](https://www.seroundtable.com/video-12-11-2026-42735.html)
+- **Google AI Overviews external link rate falls back to 15% after earlier spike** (AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overviews-external-links-drop-42743.html)
+- **Google adds "Where to learn more" link carousel to AI Mode results** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-mode-where-learn-more-42736.html)
+- **Google reportedly pauses work with AI data labeling startup Mercor** (Google) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/)
+- **Video games could distract AI hacking agents, Tracebit tests find** () — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games)
