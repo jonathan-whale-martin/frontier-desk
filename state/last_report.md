@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **Google AI Overviews external link rate falls back to 15% after earlier spike** (AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overviews-external-links-drop-42743.html)
-- **Google adds "Where to learn more" link carousel to AI Mode results** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-mode-where-learn-more-42736.html)
-- **Google reportedly pauses work with AI data labeling startup Mercor** (Google) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/)
-- **Video games could distract AI hacking agents, Tracebit tests find** () — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games)
+- **Google's John Mueller says adding an LLM layer to databases isn't useful programmatic content** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-programmatic-content-42749.html)
+- **Google AI Overview reportedly showed hidden parameter text next to links** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overview-link-parameters-42753.html)
+- **Apple reportedly plans a busy 2027 product line-up, including first smart glasses** (New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/)
+- **Tracebit finds classic-game decoys can slow AI cyberattack agents** (New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/)
