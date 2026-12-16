@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **Google's John Mueller says adding an LLM layer to databases isn't useful programmatic content** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-programmatic-content-42749.html)
-- **Google AI Overview reportedly showed hidden parameter text next to links** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overview-link-parameters-42753.html)
-- **Apple reportedly plans a busy 2027 product line-up, including first smart glasses** (New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/)
-- **Tracebit finds classic-game decoys can slow AI cyberattack agents** (New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/)
+- **Google says Gemini 4 agents helped scientists in quantum physics, proteins and enzymes** (Google, New models) — sources: [Google AI blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/), [Google DeepMind](https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/)
+- **Anthropic urges laws requiring embedded independent evaluators at frontier AI firms** (Anthropic) — sources: [Anthropic](https://www.anthropic.com/news/policy-principles-embedded-evaluators)
+- **Anthropic says Claude was used in Russian deceptive recruitment operation** (Anthropic, OpenAI) — sources: [Anthropic](https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia)
+- **Google DeepMind launches Lyria 4 music generation model** (New models, Google) — sources: [Google DeepMind](https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/)
