@@ -117,3 +117,11 @@ footer ul{list-style:none;margin:0;padding:0;line-height:2}
 .tab.on{border-color:var(--y)}
 
 .lb:not(:has(*)),.mpu:not(:has(*)),.feedad:not(:has(*)),.inad:not(:has(*)){display:none}
+
+.prose pre{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:0 0 16px;font-size:14px;line-height:1.5}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.prose p code,.prose li code{background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.prose h2{font-size:24px;margin:28px 0 10px}
+.prose h3{font-size:19px;margin:20px 0 8px}
+.prose blockquote{margin:0 0 16px;padding:10px 16px;border-left:4px solid var(--y);background:var(--panel)}
+.prose blockquote p{margin:0 0 6px;font-size:16px}
