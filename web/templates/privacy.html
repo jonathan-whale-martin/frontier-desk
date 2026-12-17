@@ -11,6 +11,9 @@
   <h2>What we collect and why</h2>
   <p><b>Newsletter.</b> If you sign up, we collect your email address so we can send you the newsletter. We rely on your consent, and you can unsubscribe at any time using the link in every email. Our newsletter is sent by Buttondown, which stores the list for us.</p>
   <p><b>Website visits.</b> Our site is hosted on GitHub Pages. Like any web host, GitHub records technical information such as your IP address when you visit, to keep the service running and secure. Our pages also load fonts from Google Fonts, which means your browser connects to Google's servers.</p>
+  {% if site.cloudflare_analytics_token %}
+  <p><b>Visitor statistics.</b> We use Cloudflare Web Analytics to count visits and see which pages are popular. It does not use cookies, does not track you across other websites and does not build a profile of you. It records basic information about each visit, such as the page viewed, the referring site, your browser and country, in aggregate form.</p>
+  {% endif %}
   <p><b>Article counter.</b> To count your free articles each month, the site stores a short list of the articles you have read in your own browser (local storage). It stays on your device and is not sent to us. You can clear it by clearing your browser data.</p>
   {% if m.adsense_client %}
   <p><b>Advertising.</b> We show ads through Google AdSense. Google and its partners may use cookies to show ads and measure them, and, where you agree, to personalise ads based on your visits to this and other sites. You can make or change your choices in the consent message shown on this site, and manage Google's ad personalisation at <a href="https://adssettings.google.com" rel="noopener" target="_blank">adssettings.google.com</a>. See how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>.</p>
