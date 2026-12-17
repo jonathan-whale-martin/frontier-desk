@@ -1,6 +1,6 @@
 site:
   name: Frontier Desk
-  tagline: AI news only. New models, the big labs, AI search, and practical ways to use AI at work.
+  tagline: AI and cyber security news. New models, the big labs, AI search, breaches and attacks, and practical ways to use AI at work.
   url: https://frontierdesk.co.uk     # your domain, no trailing slash
   contact_email: desk@frontierdesk.co.uk
   owner: Jonathan Whale-Martin
@@ -9,7 +9,7 @@ site:
   cloudflare_analytics_token: "89075167048846508591768a032c61f0"
   language: en-GB
 
-sections: [New models, OpenAI, Anthropic, Google, AI search, AI for business]
+sections: [New models, OpenAI, Anthropic, Google, AI search, Security, AI for business]
 
 pipeline:
   model: claude-haiku-5-5             # model that drafts articles
@@ -38,6 +38,26 @@ ai_keywords:
   - chatbot
   - agent
   - GPT
+
+# Only items that match one of these are kept from feeds marked "filter: security".
+security_keywords:
+  - breach
+  - data breach
+  - hack
+  - hacked
+  - hackers
+  - cyber attack
+  - cyberattack
+  - ransomware
+  - phishing
+  - malware
+  - data leak
+  - leaked
+  - vulnerability
+  - zero-day
+  - scam
+  - fraud
+  - NCSC
 
 monetisation:
   # Google AdSense publisher ID, e.g. ca-pub-1234567890123456. Leave empty to show placeholder boxes.
