@@ -23,7 +23,7 @@ from pipeline.store import read_article
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 HUES = {"New models": "#ffd84a", "OpenAI": "#7fd1b9", "Anthropic": "#ffa38a", "Google": "#9ab8ff",
-        "AI search": "#c9b6ff", "AI for business": "#8fd3ff"}
+        "AI search": "#c9b6ff", "Security": "#ff8f8f", "AI for business": "#8fd3ff"}
 
 
 def art(key: str, cols: int, rows: int, colour: str, ratio: float) -> str:
