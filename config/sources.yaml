@@ -31,6 +31,22 @@ feeds:
     url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
     weight: 1
 
+  # Cyber security: breaches, attacks and official UK guidance
+  - name: NCSC
+    url: https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml
+    weight: 3
+    tags: [Security]
+  - name: The Record
+    url: https://therecord.media/feed
+    weight: 2
+    tags: [Security]
+    filter: security
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    weight: 1
+    tags: [Security]
+    filter: security
+
 # Pages without an RSS feed. The pipeline reads the page and picks up links whose
 # address contains link_contains. Anthropic does not publish an official RSS feed.
 pages:
