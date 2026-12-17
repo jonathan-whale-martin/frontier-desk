@@ -7,6 +7,12 @@ from datetime import datetime, timedelta
 from .common import similar
 
 
+def matches(item: dict, settings: dict) -> bool:
+    """For feeds with a filter: "security" uses security_keywords, anything else uses ai_keywords."""
+    key = "security_keywords" if item.get("filter") == "security" else "ai_keywords"
+    return is_ai(item, settings.get(key, []))
+
+
 def is_ai(item: dict, keywords: list[str]) -> bool:
     text = f"{item['title']} {item.get('summary', '')}"
     for kw in keywords:
@@ -46,7 +52,7 @@ def choose(items: list[dict], *, seen_urls: set[str], published_titles: list[str
     for it in items:
         if it["url"] in seen_urls:
             continue
-        if it.get("filter") and not is_ai(it, settings["ai_keywords"]):
+        if it.get("filter") and not matches(it, settings):
             continue
         if not recent(it, now, p["lookback_hours"]):
             continue
