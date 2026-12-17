@@ -4,15 +4,8 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (1)
-- **Germany hijacks Keenadu Android malware to alert infected tablet owners** (Security) — sources: [The Record](https://therecord.media/germany-android-malware-infection)
-
-### Needs a human fix (1)
-These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
-- **Google data: young adults lead global AI take-up across 151 countries**
-  - 17 words in a row match a source word-for-word. Rewrite before publishing.
-  - Unsupported claim: Google says these figures come from its own products and do not represent all AI use anywhere. (The sources do not contain this caveat. It is an addition not found in the source text.)
-
-### Skipped as not newsworthy (2)
-- PerfectTed is making AI everyone’s advantage
-- The judgement bubble
+### Ready to publish (4)
+- **OpenAI publishes report on its election work across 2026 global votes** (OpenAI, Security) — sources: [OpenAI](https://openai.com/index/global-post-election-report)
+- **Google releases EmbeddingGemma for Biomedicine, an open medical embedding model** (Google, New models) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/)
+- **Google Finance app launches globally on iOS with AI-powered market insights** (Google, AI search) — sources: [Google AI blog](https://blog.google/products-and-platforms/products/search/google-finance-ios-app/)
+- **Alberta alerts more than five million residents after government cyberattack exposes personal data** (Security) — sources: [The Record](https://therecord.media/canada-alberta-cyberattack-data)
