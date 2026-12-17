@@ -45,7 +45,7 @@ def parse_feed(raw: bytes | str, src: dict) -> list[dict]:
             "source": src["name"],
             "weight": src.get("weight", 1),
             "tags": list(src.get("tags", [])),
-            "filter": bool(src.get("filter")),
+            "filter": src.get("filter") if src.get("filter") == "security" else bool(src.get("filter")),
             "published": (_when(e) or datetime.now(timezone.utc)).isoformat(),
             "summary": _clean(e.get("summary", ""))[:1500],
         })
