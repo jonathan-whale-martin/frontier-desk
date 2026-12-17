@@ -14,6 +14,8 @@ ai_drafted: true
 
 For most of my career, troubleshooting meant this: monitoring raises an alert, you log on to the server, and you read the logs until something explains what went wrong. Logs are often huge, so finding the one line that matters can take a long time, especially during an outage when everyone is waiting.
 
+"I've been troubleshooting systems since 2004, from Windows servers to Unix and Linux. For most of that time, an alert would fire and I'd log on and read through logs line by line until something explained the problem." I have troubleshooted systems in Data-centres, e-commerce platformes, public-sector.
+
 AI doesn't replace that skill, but it can do the slowest part of it: reading thousands of lines, spotting patterns and suggesting where to look. Used well, it turns an hour of scrolling into a few minutes of checking. Used carelessly, it leaks sensitive data and sends you chasing confident guesses. This guide covers how to do it well.
 
 ## The method in one line
@@ -25,6 +27,37 @@ AI works best on a focused slice of a log, not the whole thing. Most AI tools ca
 ## Step 1: Filter the logs first
 
 Start with the time window around the problem and the lines that matter: errors, failures, timeouts and refused connections.
+Commands i relied on for unix(solaris)/linux use to interrogate and search logs included: Grep, zgrep, Tail, less, multitail, awk. There are some examples below.
+
+1. Basic searching with grep
+bash
+# Case-insensitive search for common error words
+grep -iE "error|fail|fatal|crit|panic|denied|refused|timeout" /var/log/syslog
+
+# Show line numbers and 3 lines of context around each match
+grep -n -C3 -i "error" /var/log/syslog
+
+# Count matches only
+grep -ci "error" /var/log/syslog
+
+# Search recursively through a log directory
+grep -rniE "error|fatal" /var/log/
+
+# Search compressed rotated logs (.gz) as well
+zgrep -i "error" /var/log/syslog*.gz
+
+# Exclude noisy lines
+grep -i "error" /var/log/syslog | grep -v "known_harmless_message"
+
+# Show only the filenames that contain errors
+grep -rli "error" /var/log/
+2. Following logs live
+bash
+tail -f /var/log/syslog                           # follow one file
+tail -F /var/log/nginx/error.log                  # keeps following after log rotation
+tail -f /var/log/syslog | grep --line-buffered -i error   # live, filtered
+less +F /var/log/syslog                           # follow mode in less (Ctrl+C to scroll, F to resume)
+multitail /var/log/syslog /var/log/auth.log       # several files at once (if installed)
 
 ### Linux
 
