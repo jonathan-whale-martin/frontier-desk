@@ -16,8 +16,9 @@ Every organisation has them: systems that only one or two people really understa
 
 This is often called a knowledge silo, or key person risk. Some engineers call it the "bus factor": how many people would need to be unavailable before nobody can support a system. A bus factor of one is a real business risk.
 
-I've seen this pattern many times in long-running technical environments. "On one platform I supported, only one engineer knew how to restart a critical batch process in the right order. When it failed during their holiday, what should have been a ten-minute fix took most of a day. Knowledge share is often an issue in some organisation's and severely impacts support on many occasions and situations. I have since used AI to create guides for me of my command history in a new project. This reference aid has really helped me to find exactly the command i need when i need it and if you are supporting mission critical systems then you will be aware that time is an important major factor for any outage.
+I've seen this pattern many times in long-running technical environments. Poor knowledge sharing is a common problem in organisations, and it can seriously slow down support when something goes wrong. The usual fix, asking experts to "write it all down", rarely works. AI makes a different approach possible.
 
+It has already helped me. On a recent project, I used AI to turn my own command history into a reference guide. Now I can find exactly the command I need, when I need it, and if you support mission-critical systems, you'll know how much that matters during an outage.
 
 ## Why knowledge gets stuck
 
@@ -54,7 +55,7 @@ Good sources are things that already happen during normal work:
 
 Always get people's agreement before recording them, and follow your organisation's rules on recording and data.
 
-I often ask a user to share a screen so I can watch the issue happen in real time. Just writing a quick message in a support platform, email or chat does not very often capture all the information you need to resolve the issue quickly or to further incestigate or pass on to the relevent team or teams.
+I often ask users to share their screen so I can watch the problem happen in real time. A quick message on a support platform, by email or in chat rarely captures everything you need to resolve an issue quickly, investigate it further or pass it on to the right team.
 
 ## Step 3: Let AI draft the runbook
 
@@ -74,7 +75,7 @@ The expert reads the draft, corrects mistakes and answers the "UNKNOWN" question
 
 A runbook only works if someone other than its author can follow it. Ask a colleague who doesn't know the system to follow it, ideally on a test system or during a planned maintenance window, with the expert watching but not helping. Every place they get stuck is a gap to fix.
 
-Runbooks and guides should always be followed and checked by a colleague, what makes sense to one person very often makes no sense at all to the next. Make descriptions as general and user friendly as possible, You have to take into account the technical knowledge of the reader and not assume someone has exactly the same knowledge of a system as the originator. 
+Runbooks and guides should always be followed and checked by a colleague: what makes sense to one person often makes no sense at all to the next. Write instructions as clearly and plainly as possible, and think about the reader's technical knowledge. Don't assume they know the system as well as the person who wrote it.
 
 ## Step 6: Keep it alive
 
