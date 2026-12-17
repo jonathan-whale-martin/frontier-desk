@@ -12,7 +12,7 @@ type: guide
 ai_drafted: true
 ---
 
-Barely a week goes by without another UK organisation in the news for a data breach or cyber attack. Large, well-funded organisations are hit as often as small ones. HMRC, for example, said in 2025 that criminals had used stolen login details, much of it gathered through phishing, to get into around 100,000 taxpayers' online accounts and claim fraudulent rebates ([The Register](https://www.theregister.com/on-prem/2025/06/05/crims-breached-100k-uk-tax-accounts-to-steal-43m-from-hmrc/1033365)).
+Barely a week goes by without another UK organisation in the news for a data breach or cyber attack. Large, well-funded organisations are hit as often as small ones. In late November 2026, the Department for Work and Pensions took most of its online services offline after what it describes as a deliberate attack enabled by AI tools ([what we know so far](/news/2026-12-17-dwp-cyber-attack-what-we-know/)). Earlier, HMRC said in 2025 that criminals had used stolen login details, much of it gathered through phishing, to get into around 100,000 taxpayers' online accounts and claim fraudulent rebates ([The Register](https://www.theregister.com/on-prem/2025/06/05/crims-breached-100k-uk-tax-accounts-to-steal-43m-from-hmrc/1033365)).
 
 You can't make a business impossible to attack. What you can do is make an attack much less likely to succeed, and much easier to recover from if it does. Most of that work is unglamorous, cheap and best done before anything goes wrong.
 
