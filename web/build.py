@@ -98,7 +98,7 @@ def load_articles(cfg: dict) -> list[dict]:
         if meta.get("problems"):
             continue  # never publish a draft that still has open problems
         date = datetime.fromisoformat(str(meta["date"]).replace("Z", "+00:00"))
-        body_html, used = add_affiliate_links(markdown.markdown(body),
+        body_html, used = add_affiliate_links(markdown.markdown(body, extensions=["fenced_code"]),
                                               cfg["monetisation"].get("affiliate_tools") or [])
         paras = body_html.split("</p>")
         paras = [x + "</p>" for x in paras if x.strip()]
