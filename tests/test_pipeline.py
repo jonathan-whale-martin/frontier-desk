@@ -307,3 +307,32 @@ def test_cv_button_only_when_set(tmp_path, monkeypatch):
     build.build()
     about = (tmp_path / "public" / "about" / "index.html").read_text()
     assert 'href="../static/Jonathan-Whale-Martin-CV.pdf"' in about and "Download my CV" in about
+
+
+def test_code_blocks_render_in_guides(tmp_repo, monkeypatch, tmp_path):
+    from web import build
+    (tmp_repo / "articles" / "2026-12-17-code.md").write_text(
+        "---\ntitle: Code guide\nslug: 2026-12-17-code\ndate: 2026-12-17T09:00:00Z\nsummary: c\n"
+        "tags:\n- AI for business\nsources: []\n---\n\nIntro.\n\nMore.\n\n```\njournalctl -p err -b\n```\n")
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    page = (tmp_path / "public" / "news" / "2026-12-17-code" / "index.html").read_text()
+    assert "<pre><code>journalctl -p err -b" in page
+
+
+def test_cloudflare_analytics_only_when_token_set(tmp_path, monkeypatch):
+    from web import build
+    from pipeline import common
+    cfg = common.settings()
+    cfg["site"].pop("cloudflare_analytics_token", None)
+    monkeypatch.setattr(build, "settings", lambda: cfg)
+    monkeypatch.setattr(build, "OUT", tmp_path / "a")
+    build.build()
+    assert "cloudflareinsights" not in (tmp_path / "a" / "index.html").read_text()
+    cfg["site"]["cloudflare_analytics_token"] = "abc123"
+    monkeypatch.setattr(build, "OUT", tmp_path / "b")
+    build.build()
+    home = (tmp_path / "b" / "index.html").read_text()
+    assert 'data-cf-beacon=\'{"token": "abc123"}\'' in home
+    assert "Cloudflare Web Analytics" in (tmp_path / "b" / "privacy" / "index.html").read_text()
