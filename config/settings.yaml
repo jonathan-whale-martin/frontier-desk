@@ -6,6 +6,7 @@ site:
   owner: Jonathan Whale-Martin
   linkedin: https://www.linkedin.com/in/jonathanwhalemartin/
   cv: static/Jonathan-Whale-Martin-CV.pdf
+  cloudflare_analytics_token: "89075167048846508591768a032c61f0"
   language: en-GB
 
 sections: [New models, OpenAI, Anthropic, Google, AI search, AI for business]
