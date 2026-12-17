@@ -336,3 +336,24 @@ def test_cloudflare_analytics_only_when_token_set(tmp_path, monkeypatch):
     home = (tmp_path / "b" / "index.html").read_text()
     assert 'data-cf-beacon=\'{"token": "abc123"}\'' in home
     assert "Cloudflare Web Analytics" in (tmp_path / "b" / "privacy" / "index.html").read_text()
+
+
+def test_security_feed_filter_and_section(tmp_repo, monkeypatch, tmp_path):
+    sec = {"name": "Example Security News", "weight": 2, "tags": ["Security"], "filter": "security"}
+    h = timedelta(hours=1)
+    items = fetch.parse_feed(rss([
+        ("Retailer confirms data breach affecting 2 million customers", "https://sec.example/breach", NOW - h, "Customer data was exposed."),
+        ("Vendor announces new conference dates", "https://sec.example/conf", NOW - h, "Tickets on sale now."),
+    ]), sec)
+    assert items[0]["filter"] == "security"
+    picked = choose.choose(items, seen_urls=set(), published_titles=[], settings=settings(), now=NOW)
+    assert [s["title"] for s in picked] == ["Retailer confirms data breach affecting 2 million customers"]
+    draft = dict(GOOD_DRAFT, headline="Retailer confirms data breach affecting 2 million customers", tags=["Security"])
+    run.run(items=items, client=FakeClient(draft, PASS), read_text=lambda u, f: f)
+    meta, _ = store.read_article(next((tmp_repo / "articles").glob("*.md")))
+    assert meta["tags"] == ["Security"]
+    from web import build
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    assert "Retailer confirms data breach" in (tmp_path / "public" / "section" / "security" / "index.html").read_text()
