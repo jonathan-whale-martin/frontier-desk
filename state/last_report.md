@@ -4,12 +4,8 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (3)
-- **Dozens of UK firms hit by Christmas data breaches** (Security) — sources: [The Record](https://therecord.media/british-brands-report-wave-of-christmas-breaches)
-- **Barracuda patches Email Security Gateway zero-day exploited in attacks** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/)
-- **Deloitte payroll data breach affects 389,450 people, according to filing** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/)
-
-### Needs a human fix (1)
-These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
-- **Crypto theft hits record $10bn in 2026, with North Korea behind most of it**
-  - 17 words in a row match a source word-for-word. Rewrite before publishing.
+### Ready to publish (4)
+- **Google publishes 2026 year-in-review of AI research and product launches** (Google, New models, Security) — sources: [Google AI blog](https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/)
+- **OpenAI reports agents increasingly make research design decisions, with limited human oversight** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/human-oversight-of-ai-research)
+- **OpenAI details Intelligent UI, a new response format for ChatGPT** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/how-we-built-intelligent-ui)
+- **Google brings Gemini Helium to AI Mode for paying subscribers** (New models, Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-mode-gemini-helium-42798.html)
