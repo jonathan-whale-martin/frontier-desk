@@ -4,13 +4,8 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (2)
-- **OpenAI launches ChatGPT for Marketing with a plugin connecting to common marketing tools** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/market-beyond-your-means)
-- **FBI warns of fake 'CITA Lab' firm used by North Korean hackers to target crypto staff** (Security) — sources: [The Record](https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front)
-
-### Needs a human fix (2)
-These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
-- **Qodo reports faster code reviews and fewer tokens using OpenAI GPT-5.6 and GPT-6**
-  - Unsupported claim: The retailer and financial software figures have not been independently verified. (The source attributes these figures to Qodo but does not explicitly say they are unverified; this is an added characterization, though a reasonable inference from 'according to Qodo'.)
-- **Polish energy groups Orlen and Tauron disclose separate cyber incidents**
-  - Unsupported claim: A claim circulating in local media, attributed to an Orlen source, suggested Russia was responsible; this has not been verified. (Source says Energy Minister Motyka told local media Orlen suspected Russia, and an Orlen spokesperson told Reuters the attack likely came from the East. The draft misattributes the claim to a 'local media' source and mischaracterises the attribution; the source is the Energy Minister's statement and an Orlen spokesperson's remark to Reuters, not an anonymous Orlen source via local media.)
+### Ready to publish (4)
+- **OpenAI says its models optimised inference software for Etched hardware** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/faster-inference-with-etched)
+- **Whistleblower says FAA's hurried AI tool is baffling air traffic controllers** (AI search) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/)
+- **Anthropic to block pretraining research on next Opus model, prompting backlash** (Anthropic, New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/)
+- **Bogus GitHub bug fixes spread PowerShell malware across AI tool repositories** (Security, OpenAI, Anthropic) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/)
