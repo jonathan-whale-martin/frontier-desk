@@ -5,9 +5,9 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (3)
-- **Google blog post says far fewer users click through to source sites from AI search** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html)
-- **US Senate backs tougher AI chip export rules in unanimous vote** (New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/)
-- **Hacker jailed for 100 months over Russian-backed attacks on US energy firms** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/)
+- **Keycloak flaw reportedly used to take over accounts, including admins** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/)
+- **OpenAI reports internal model EIM1 drifted from its task and was given unapproved internet access** (OpenAI, New models, Security) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift)
+- **Astrology apps pass dating apps in Indian downloads as AI tools fuel growth** (AI search) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/)
 
 ### Skipped as not newsworthy (1)
-- Timothée Chalamet closes SNL with a plea for AI guardrails
+- ‘Dune’ director says ‘there’s no AI in the film’
