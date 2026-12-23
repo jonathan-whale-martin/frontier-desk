@@ -5,9 +5,9 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (3)
-- **Anthropic reports results of 14-day pause on AI self-improvement work** (Anthropic, New models) — sources: [Anthropic](https://www.anthropic.com/news/piloting-a-speed-limit)
-- **Anthropic publishes updated version of Claude's constitution (v2)** (Anthropic, New models) — sources: [Anthropic](https://www.anthropic.com/news/updating-claudes-constitution)
-- **OpenAI says GPT-Ada built two games in two weeks via its Voyager programme** (OpenAI, New models) — sources: [OpenAI](https://openai.com/index/next-generation-game-development)
+- **OpenAI announces new office in Toronto, Canada** (OpenAI) — sources: [OpenAI](https://openai.com/index/opening-an-openai-office-in-canada)
+- **USPS says it contained cyberattack after suspicious activity on servers** (Security) — sources: [The Record](https://therecord.media/usps-contained-cyberattack-after-suspicious-activity)
+- **Google Ads pilots Lead Intent Scores to rank incoming leads** (AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ads-lead-intent-scores-42819.html)
 
 ### Skipped as not newsworthy (1)
-- 70 of our most helpful tips and prompts of 2026
+- Google Search & AI Mode Christmas Snowflakes Animation
