@@ -160,12 +160,15 @@
   "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
   "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
   "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+  "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
   "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
   "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
   "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+  "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
   "https://www.seroundtable.com/bing-ai-generated-answer-42598.html",
   "https://www.seroundtable.com/bing-ai-mode-ads-differentiate-42625.html",
   "https://www.seroundtable.com/chatgpt-ads-updates-42623.html",
+  "https://www.seroundtable.com/google-ads-ai-agents-block-42835.html",
   "https://www.seroundtable.com/google-ads-ai-mode-overviews-brazil-mexico-42781.html",
   "https://www.seroundtable.com/google-ads-exact-phrase-match-ai-42680.html",
   "https://www.seroundtable.com/google-ads-lead-intent-scores-42819.html",
@@ -180,6 +183,7 @@
   "https://www.seroundtable.com/google-ai-overviews-ai-mode-link-selection-42617.html",
   "https://www.seroundtable.com/google-ai-overviews-external-links-drop-42743.html",
   "https://www.seroundtable.com/google-ai-search-schools-42785.html",
+  "https://www.seroundtable.com/google-ai-visibility-site-reputation-abuse-42837.html",
   "https://www.seroundtable.com/google-christmas-snow-flakes-42823.html",
   "https://www.seroundtable.com/google-discover-ai-slop-eligibility-gate-42689.html",
   "https://www.seroundtable.com/google-far-fewer-people-click-through-to-see-the-source-42804.html",
@@ -219,5 +223,6 @@
   "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
   "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
   "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
-  "https://www.theverge.com/tech/1059462/best-things-installer-2026"
+  "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+  "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses"
 ]
