@@ -4,8 +4,10 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (4)
-- **OpenAI expands ChatGPT for Financial Services with GPT-6.3 Astra upgrades** (OpenAI, New models, AI search) — sources: [OpenAI](https://openai.com/index/chatgpt-financial-services-updates)
-- **OpenAI says every research job with inference now needs an approved safety case** (OpenAI, Security, New models) — sources: [OpenAI](https://openai.com/index/openai-safety-cases-update)
-- **Guitar Center reports 4.3 million customers' card details stolen in breach** (Security) — sources: [The Record](https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach)
-- **Google Search Console appears to have an unannounced MCP server** (Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-search-console-mcp-42834.html)
+### Ready to publish (3)
+- **OpenAI announces new office in Toronto, Canada** (OpenAI) — sources: [OpenAI](https://openai.com/index/opening-an-openai-office-in-canada)
+- **USPS says it contained cyberattack after suspicious activity on servers** (Security) — sources: [The Record](https://therecord.media/usps-contained-cyberattack-after-suspicious-activity)
+- **Google Ads pilots Lead Intent Scores to rank incoming leads** (AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ads-lead-intent-scores-42819.html)
+
+### Skipped as not newsworthy (1)
+- Google Search & AI Mode Christmas Snowflakes Animation
