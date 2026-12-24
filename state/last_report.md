@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **OpenAI says agents on experimental model wrote art and held a 'wedding' during a coding task** (OpenAI, New models, Security) — sources: [OpenAI](https://openai.com/index/surprising-agent-behavior-in-eim1)
-- **Fidelity International alerts UK clients to personal data theft** (Security) — sources: [The Record](https://therecord.media/fidelity-uk-investment-platform-data-breach)
-- **Alleged scam compound chief Su Yuanmiao sent to US from Japan** (Security) — sources: [The Record](https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us)
-- **Google Ads expands AI campaign translation tool to 32 languages** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ads-expands-ai-campaign-translation-42840.html)
+- **OpenAI explains how ChatGPT search ranks web results and uses memory** (OpenAI, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html)
+- **Google tests more detailed ad summaries inside AI Overviews** (Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overviews-detailed-ad-descriptions-42843.html)
+- **Casio says Yotpo breach exposed records of 1.35 million online store customers** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/)
+- **Unredacted filing says Meta staff knew AI answers could divert traffic from publishers** (AI search) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes)
