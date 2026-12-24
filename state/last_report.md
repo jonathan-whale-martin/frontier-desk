@@ -4,10 +4,8 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (3)
-- **OpenAI announces new office in Toronto, Canada** (OpenAI) — sources: [OpenAI](https://openai.com/index/opening-an-openai-office-in-canada)
-- **USPS says it contained cyberattack after suspicious activity on servers** (Security) — sources: [The Record](https://therecord.media/usps-contained-cyberattack-after-suspicious-activity)
-- **Google Ads pilots Lead Intent Scores to rank incoming leads** (AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ads-lead-intent-scores-42819.html)
-
-### Skipped as not newsworthy (1)
-- Google Search & AI Mode Christmas Snowflakes Animation
+### Ready to publish (4)
+- **OpenAI explains how ChatGPT search ranks web results and uses memory** (OpenAI, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html)
+- **Google tests more detailed ad summaries inside AI Overviews** (Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-overviews-detailed-ad-descriptions-42843.html)
+- **Casio says Yotpo breach exposed records of 1.35 million online store customers** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/)
+- **Unredacted filing says Meta staff knew AI answers could divert traffic from publishers** (AI search) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes)
