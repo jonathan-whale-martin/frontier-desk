@@ -5,9 +5,13 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (2)
-- **Things to-do app adds MCP support for ChatGPT and Claude in public beta** (AI search, New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/)
-- **PaperCut flags AI-driven attacks on NG and MF servers ahead of 28 December patches** (Security, AI search) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/)
+- **Search Engine Roundtable weekly recap covers Google AI Search and Ads changes** (AI search, OpenAI, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/video-12-25-2026-42849.html)
+- **MongoDB patches critical Ops Manager flaw allowing admin password resets** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/)
 
-### Skipped as not newsworthy (2)
-- Why tech made us feel insane this year
-- The night sky is not your server farm
+### Needs a human fix (1)
+These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
+- **OpenAI restarts internal EIM-1 testing after employee-caused security lapse**
+  - 30 words in a row match a source word-for-word. Rewrite before publishing.
+
+### Skipped as not newsworthy (1)
+- Jensen Huang and the dark side of the founder myth
