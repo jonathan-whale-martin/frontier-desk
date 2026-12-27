@@ -157,6 +157,10 @@ def test_not_newsworthy_is_skipped(tmp_repo):
 
 def test_build_site(tmp_repo, monkeypatch, tmp_path):
     from web import build
+    from pipeline import common
+    cfg = common.settings()
+    cfg["monetisation"]["adsense_client"] = ""  # test the "no AdSense yet" layout whatever the live settings say
+    monkeypatch.setattr(build, "settings", lambda: cfg)
     run.run(items=sample_items(), client=FakeClient(GOOD_DRAFT, PASS), read_text=lambda u, f: f)
     run.run(items=sample_items()[:1], client=FakeClient(GOOD_DRAFT, FAIL), read_text=lambda u, f: f)
     monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
@@ -357,3 +361,16 @@ def test_security_feed_filter_and_section(tmp_repo, monkeypatch, tmp_path):
     monkeypatch.setattr(build, "OUT", tmp_path / "public")
     build.build()
     assert "Retailer confirms data breach" in (tmp_path / "public" / "section" / "security" / "index.html").read_text()
+
+
+def test_adsense_code_and_ads_txt_when_id_set(tmp_path, monkeypatch):
+    from web import build
+    from pipeline import common
+    cfg = common.settings()
+    cfg["monetisation"]["adsense_client"] = "ca-pub-1234567890123456"
+    monkeypatch.setattr(build, "settings", lambda: cfg)
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    build.build()
+    home = (tmp_path / "public" / "index.html").read_text()
+    assert "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" in home
+    assert (tmp_path / "public" / "ads.txt").read_text() == "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n"
