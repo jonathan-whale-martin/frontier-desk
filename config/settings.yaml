@@ -61,7 +61,7 @@ security_keywords:
 
 monetisation:
   # Google AdSense publisher ID, e.g. ca-pub-1234567890123456. Leave empty to show placeholder boxes.
-  adsense_client: ""
+  adsense_client: "ca-pub-3165222296622935"
   # Ad unit slot IDs from your AdSense account (optional; leave empty for auto ads).
   ad_slots:
     leaderboard: ""
