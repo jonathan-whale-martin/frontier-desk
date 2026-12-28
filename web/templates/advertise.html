@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Advertise with us | {{ site.name }}{% endblock %}
+{% block description %}Sponsorship and advertising on {{ site.name }}: who reads us, what we offer, our rates and the rules every sponsor agrees to.{% endblock %}
+{% block path %}/advertise/{% endblock %}
+{% block main %}
+{% set kit = m.media_kit or {} %}
+<div class="wrap page prose">
+  <h1>Advertise with us</h1>
+  <p>{{ site.name }} is a UK site covering AI and cyber security news, with practical guides for using AI and staying secure at work. We work with a small number of sponsors whose products are genuinely useful to our readers.</p>
+  <p>To talk about a campaign, email <a href="mailto:{{ site.contact_email }}?subject=Sponsorship%20enquiry"><b>{{ site.contact_email }}</b></a> with your company name, website and what you'd like to promote.</p>
+
+  <h2>Who reads {{ site.name }}</h2>
+  <ul>
+    <li>People who need to keep up with new AI models and what OpenAI, Anthropic, Google and others are changing</li>
+    <li>IT, support and technical professionals who use AI tools at work</li>
+    <li>Business owners and managers looking for practical ways to use AI</li>
+    <li>Readers following data breaches, cyber attacks and how to prepare for them</li>
+  </ul>
+
+  <h2>Media kit</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px">
+    <div class="box"><b style="font-size:26px">{{ article_count }}</b><p>articles published</p></div>
+    <div class="box"><b style="font-size:26px">{{ guide_count }}</b><p>original practical guides</p></div>
+    <div class="box"><b style="font-size:26px">{{ sections|length }}</b><p>news sections, from new models to security</p></div>
+    {% if kit.monthly_visitors %}<div class="box"><b style="font-size:26px">{{ kit.monthly_visitors }}</b><p>visitors a month</p></div>{% endif %}
+    {% if kit.newsletter_subscribers %}<div class="box"><b style="font-size:26px">{{ kit.newsletter_subscribers }}</b><p>newsletter subscribers</p></div>{% endif %}
+  </div>
+  <p>New stories are added several times a day, and every news article links to its original sources. {% if kit.figures_updated %}Audience figures last updated {{ kit.figures_updated }}, from Cloudflare Web Analytics and our newsletter platform.{% else %}Current visitor and subscriber figures, from Cloudflare Web Analytics and our newsletter platform, are available on request.{% endif %}</p>
+
+  <h2>What we offer</h2>
+  <div style="overflow-x:auto;margin:0 0 16px">
+  <table style="width:100%;border-collapse:collapse;font-size:16px">
+    <thead><tr style="text-align:left;border-bottom:2px solid var(--ink)"><th style="padding:8px 8px 8px 0">Option</th><th style="padding:8px">What you get</th><th style="padding:8px 0 8px 8px;white-space:nowrap">Price</th></tr></thead>
+    <tbody>
+      {% for o in (kit.rates or [
+        {"name": "Sponsored article", "what": "An article about your product or a topic you choose, written to our standards and labelled 'Sponsored'. Stays on the site permanently.", "price": "from £150"},
+        {"name": "Sponsored guide or tutorial", "what": "A practical how-to showing readers how to get real work done with your tool, labelled 'Sponsored'.", "price": "from £250"},
+        {"name": "Newsletter sponsorship", "what": "A short 'Supported by' message and link at the top of our email brief.", "price": "from £50 per issue"},
+        {"name": "Sidebar placement", "what": "Your logo, one line and a link in the site sidebar, labelled 'Sponsor'.", "price": "from £75 per month"},
+      ]) %}
+      <tr style="border-bottom:1px solid var(--rule);vertical-align:top"><td style="padding:10px 8px 10px 0;font-weight:700">{{ o.name }}</td><td style="padding:10px 8px">{{ o.what }}</td><td style="padding:10px 0 10px 8px;white-space:nowrap">{{ o.price }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p>Prices are in pounds sterling. Packages and multi-month discounts are available. We don't sell reviews, ratings or places in our news coverage.</p>
+
+  <h2 id="our-sponsorship-policy">Our sponsorship policy</h2>
+  <p>Our readers trust us to tell them what's really happening in AI and security. These rules protect that trust, and every sponsor agrees to them before we start.</p>
+  <h3>1. Everything paid for is clearly labelled</h3>
+  <p>Sponsored articles carry a "Sponsored" label at the top that names the sponsor. Sponsored links are marked as sponsored for search engines too. We follow UK advertising rules (the CAP Code), so readers can always tell what is paid content.</p>
+  <h3>2. Sponsors never influence our news</h3>
+  <p>Our news coverage, including coverage of a sponsor or its competitors, is completely separate from sponsorship. Sponsors can check facts about their own product before a sponsored piece goes live, but they don't approve our opinions or any other article.</p>
+  <h3>3. We only promote products we've checked</h3>
+  <p>We try the product, or check it carefully, before agreeing to a campaign. If we wouldn't recommend it to a reader, we won't take the money.</p>
+  <h3>4. We verify every company first</h3>
+  <p>Before we agree anything, we ask for:</p>
+  <ul>
+    <li>the company's full legal name, registration number and registered address</li>
+    <li>links to its terms of service and privacy policy</li>
+    <li>for AI services built on other companies' models, confirmation that it is authorised to use or resell them</li>
+  </ul>
+  <h3>5. What we don't accept</h3>
+  <ul>
+    <li>companies we can't identify or verify</li>
+    <li>AI API resellers or relays that can't show they are authorised by the model providers</li>
+    <li>cryptocurrency, trading, gambling, loans or get-rich-quick schemes</li>
+    <li>anything that imitates another brand, collects data without a clear privacy policy, or makes claims we can't check</li>
+    <li>political advertising, and adult content</li>
+  </ul>
+  <h3>6. Clear terms and payment upfront</h3>
+  <p>We agree the brief, price and publication date in writing, and invoice before publication. We'll never ask you for passwords or account access, and we don't share our readers' personal data with sponsors.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Email <a href="mailto:{{ site.contact_email }}?subject=Sponsorship%20enquiry">{{ site.contact_email }}</a> with your company, website and what you'd like to promote.</li>
+    <li>We check your company and product against the policy above.</li>
+    <li>We agree the brief, price and dates in writing.</li>
+    <li>You pay the invoice, and we publish with clear labelling.</li>
+  </ol>
+  <p>We reply to every genuine enquiry within two working days. If a campaign isn't a good fit for our readers, we'll say so.</p>
+</div>
+{% endblock %}
