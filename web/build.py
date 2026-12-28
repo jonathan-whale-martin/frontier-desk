@@ -113,6 +113,8 @@ def load_articles(cfg: dict) -> list[dict]:
             "tags": tags,
             "tag_links": [{"name": t, "slug": slugify(t)} for t in tags],
             "is_guide": is_guide,
+            # Paid content: add  sponsored: "Company name"  to the article's front matter.
+            "sponsored": str(meta["sponsored"]) if meta.get("sponsored") else "",
             "dt": date,
             "date_label": date.strftime("%-d %B %Y"),
             "date_short": date.strftime("%-d %b"),
@@ -170,11 +172,13 @@ def build() -> int:
     write("how-we-use-ai/index.html", env.get_template("policy.html").render(**base, root="../", current=None))
     write("about/index.html", env.get_template("about.html").render(**base, root="../", current=None))
     write("contact/index.html", env.get_template("contact.html").render(**base, root="../", current=None))
+    write("advertise/index.html", env.get_template("advertise.html").render(
+        **base, root="../", current=None, article_count=len(arts), guide_count=len(guides)))
     write("privacy/index.html", env.get_template("privacy.html").render(
         **base, root="../", current=None, updated=cfg["site"].get("privacy_updated", "25 November 2026")))
 
     url = cfg["site"]["url"]
-    pages = ["/", "/about/", "/contact/", "/how-we-use-ai/", "/privacy/"] + [f'/section/{s["slug"]}/' for s in sections] + [f'/news/{a["slug"]}/' for a in arts]
+    pages = ["/", "/about/", "/contact/", "/advertise/", "/how-we-use-ai/", "/privacy/"] + [f'/section/{s["slug"]}/' for s in sections] + [f'/news/{a["slug"]}/' for a in arts]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{escape(url + p)}</loc></url>\n" for p in pages) + "</urlset>\n")
     items = "".join(
