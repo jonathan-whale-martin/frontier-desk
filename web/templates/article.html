@@ -16,6 +16,8 @@
   <div class="main">
     <article class="page" id="story" style="max-width:none;padding-top:0">
       <div class="crumbs"><a href="{{ root }}">Home</a> · {% for t in a.tag_links %}<a href="{{ root }}section/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</div>
+      {% if a.sponsored %}<p style="display:inline-block;background:var(--y);color:var(--yink);font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px;margin:6px 0 0">Sponsored by {{ a.sponsored }}</p>
+      <p class="meta" style="margin-top:6px">This article was paid for by {{ a.sponsored }}. <a href="{{ root }}advertise/#our-sponsorship-policy">How sponsorship works</a></p>{% endif %}
       <h1>{{ a.title }}</h1>
       <div class="meta">{% if a.author %}By {{ a.author }} · {% endif %}{{ a.date_label }} · {{ a.read_mins }} min read</div>
       <div class="fig" style="margin:18px 0">{{ a.art_large|safe }}</div>
