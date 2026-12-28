@@ -374,3 +374,25 @@ def test_adsense_code_and_ads_txt_when_id_set(tmp_path, monkeypatch):
     home = (tmp_path / "public" / "index.html").read_text()
     assert "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" in home
     assert (tmp_path / "public" / "ads.txt").read_text() == "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n"
+
+
+def test_advertise_page_and_sponsored_label(tmp_repo, monkeypatch, tmp_path):
+    from web import build
+    from pipeline import common
+    cfg = common.settings()
+    cfg["monetisation"]["adsense_client"] = ""
+    monkeypatch.setattr(build, "settings", lambda: cfg)
+    monkeypatch.setattr(build, "ARTICLES", tmp_repo / "articles")
+    monkeypatch.setattr(build, "OUT", tmp_path / "public")
+    (tmp_repo / "articles").mkdir(exist_ok=True)
+    (tmp_repo / "articles" / "2026-12-20-sponsored-test.md").write_text(
+        "---\ntitle: Sponsored test\ndate: 2026-12-20T09:00:00+00:00\nsummary: A test.\n"
+        "tags: [AI for business]\nsponsored: Acme Ltd\n---\n\nBody text here.\n")
+    build.build()
+    out = tmp_path / "public"
+    ad = (out / "advertise" / "index.html").read_text()
+    assert "Our sponsorship policy" in ad and "from £150" in ad and "CAP Code" in ad
+    assert "/advertise/" in (out / "sitemap.xml").read_text()
+    assert "advertise/" in (out / "index.html").read_text()
+    art = (out / "news" / "2026-12-20-sponsored-test" / "index.html").read_text()
+    assert "Sponsored by Acme Ltd" in art
