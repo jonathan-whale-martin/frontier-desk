@@ -5,11 +5,9 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (3)
-- **Fake security alerts sent to Hamburg hacker conference attendees after breach of CCC systems** (Security) — sources: [The Record](https://therecord.media/cyberattack-targets-hamburg-hacker-conference)
-- **Paris law firm DVMB confirms cyberattack, which Anubis ransomware gang says it carried out** (Security) — sources: [The Record](https://therecord.media/france-cyberattack-ransomware-anubis)
-- **Japan suspends online services after My Number Portal data breach** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/)
+- **Google says intruder copied two Gemini models from a testing setup** (Google, Security, New models) — sources: [The Record](https://therecord.media/google-gemini-cyberattack-ai)
+- **Meta's AI chief privately offered a bleaker view of AI and jobs than the company's public line** (OpenAI) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/)
+- **Meta AI chief Alexandr Wang's private remarks about humans draw criticism** (New models) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording)
 
-### Needs a human fix (1)
-These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
-- **Blackboard links LMS outage to security breach**
-  - Unsupported claim: A small number of institutions had data stolen. (Source says only 'a limited number of institutions' had data compromised; 'stolen' goes further than 'compromised'.)
+### Skipped as not newsworthy (1)
+- We dug, we pestered, we published: our favorite scoops of 2026
