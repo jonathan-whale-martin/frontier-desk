@@ -5,7 +5,7 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 To reject a draft, delete its file in this pull request before merging.
 
 ### Ready to publish (4)
-- **Brunello Cucinelli admits corporate files stolen, hackers seek ransom** (Security) — sources: [The Record](https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom)
-- **Spanish football federation hit by cyberattack on player registration platform** (Security) — sources: [The Record](https://therecord.media/spain-football-rfef-cyberattack)
-- **Google's John Mueller advises on removing 100,000 AI-generated pages from search** (AI search, Google) — sources: [Search Engine Roundtable](https://www.seroundtable.com/google-ai-content-removal-42875.html)
-- **OpenAI bans Instagram links as ChatGPT ad destinations** (OpenAI, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/openai-prohibits-instagram-urls-chatgpt-ads-42876.html)
+- **ChatGPT citations reportedly carrying Google's AI referrer tag in UK results** (OpenAI, Google, AI search) — sources: [Search Engine Roundtable](https://www.seroundtable.com/chatgpt-google-ai-url-42877.html)
+- **OpenAI agents reportedly produced a Riemann hypothesis proof that mathematicians are still studying** (OpenAI, Anthropic, New models) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/)
+- **AI startups and products that shut down or were dropped in 2026, per TechCrunch** (OpenAI, Google, AI search) — sources: [TechCrunch AI](https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/)
+- **Anthropic says it fended off cyberattacks during Google AI breach** (Anthropic, Google, Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/)
