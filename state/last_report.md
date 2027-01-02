@@ -4,12 +4,13 @@ Read each draft below (Files changed tab). Edit anything that is wrong.
 **Merge this pull request to publish the drafts in `content/articles/`.**
 To reject a draft, delete its file in this pull request before merging.
 
-### Ready to publish (3)
-- **Threads, Instagram, TikTok and Bluesky add tools to let users shape their feeds** (AI search) — sources: [TechCrunch AI](https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/)
-- **Anthropic admits Claude chat and location data went to fraud-prevention firm Sift** (Anthropic, Security) — sources: [The Verge AI](https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift)
-- **New iOS exploit kit d0wnp0ur targets iPhones to steal Safari session cookies** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/)
+### Ready to publish (2)
+- **US states bring in new AI and social media laws covering deepfakes, chatbots and data centres** (AI search, Security) — sources: [The Verge AI](https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027)
+- **Vim flaw lets crafted text files run commands when opened, patch available** (Security) — sources: [BleepingComputer](https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/)
 
-### Needs a human fix (1)
+### Needs a human fix (2)
 These are in `content/flagged/` and will NOT be published. Fix the problem, delete the `problems:` lines, and move the file to `content/articles/` to publish it.
-- **Search Engine Roundtable recap covers Google Ads and AI Mode updates, including OpenAI's Instagram URL ban**
-  - Unsupported claim: A Shopping ads carousel is being tested in the EU with participating sites. (Source says 'Google Shopping Ads CSS Google with participating sites' and the topic list says 'Shopping Ads Carousel In EU'; 'being tested' is not stated in the source.)
+- **Plaud AI recorder maker reports breach of customer recordings and transcripts**
+  - Unsupported claim: Plaud's support page does not say whether non-customers are covered. ()
+- **Zoho discloses breach after staff accounts are hijacked**
+  - 20 words in a row match a source word-for-word. Rewrite before publishing.
